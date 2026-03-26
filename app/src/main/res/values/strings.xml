@@ -1,4 +1,7 @@
 <resources>
-    <string name="app_name">CatPhotoApp</string>
-    <string name="placeholder_result">Result of get photos from web!</string>
+    <string name="app_name">DisneyPhotoApp</string>
+    <string name="placeholder_result">¡Resultado de obtener fotos de Disney!</string>
+    <string name="loading">Cargando...</string>
+    <string name="error">Error de conexión con el servidor</string>
+    <string name="disney_image">Imagen de Disney</string>
 </resources>

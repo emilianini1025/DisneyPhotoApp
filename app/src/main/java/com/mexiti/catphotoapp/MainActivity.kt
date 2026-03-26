@@ -3,25 +3,16 @@ package com.mexiti.catphotoapp
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.mexiti.catphotoapp.ui.CatApp
-import com.mexiti.catphotoapp.ui.theme.CatPhotoAppTheme
+import com.mexiti.catphotoapp.ui.DisneyApp
+import com.mexiti.catphotoapp.ui.theme.DisneyPhotoAppTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            CatPhotoAppTheme {
-                // A surface container using the 'background' color from the theme
-                CatApp()
+            DisneyPhotoAppTheme {
+                DisneyApp()
             }
         }
     }
 }
-

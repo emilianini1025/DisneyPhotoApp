@@ -13,33 +13,32 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.mexiti.catphotoapp.R
 import com.mexiti.catphotoapp.ui.screens.HomeScreen
-
+import com.mexiti.catphotoapp.viewmodel.DisneyViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CatApp(){
+fun DisneyApp(){
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-        topBar = { CatTopBar(scrollBehavior = scrollBehavior)}
+        topBar = { DisneyTopBar(scrollBehavior = scrollBehavior)}
     ) {
         Surface(
             modifier = Modifier.fillMaxSize()) {
-            HomeScreen(catUiState = stringResource(id = R.string.placeholder_result), contentPadding = it)
-
+            val disneyViewModel: DisneyViewModel = viewModel()
+            HomeScreen(disneyUiState = disneyViewModel.disneyUiState , contentPadding = it)
         }
-
     }
 }
 
-
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CatTopBar(scrollBehavior: TopAppBarScrollBehavior,modifier:Modifier = Modifier){
+fun DisneyTopBar(scrollBehavior: TopAppBarScrollBehavior, modifier: Modifier = Modifier){
     CenterAlignedTopAppBar(
+        scrollBehavior = scrollBehavior,
         title = {
             Text(
                 text = stringResource(id = R.string.app_name),
@@ -47,5 +46,4 @@ fun CatTopBar(scrollBehavior: TopAppBarScrollBehavior,modifier:Modifier = Modifi
             )
         }
     )
-
 }
